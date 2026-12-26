@@ -8,7 +8,7 @@ const methods = { Karachi: CalculationMethod.Karachi, "Muslim World League": Cal
 const keys = ["fajr","sunrise","dhuhr","asr","maghrib","isha"] as const;
 type Labels = Record<"city"|"method"|"asr"|"locate"|"why"|"qibla"|"until"|"denied"|"mine", string>;
 
-export function Prayer({ t, names, locale, month }: { t: Labels; names: string[]; locale: string; month?: boolean }) {
+export function Prayer({ t, names, locale, month, wide }: { t: Labels; names: string[]; locale: string; month?: boolean; wide?: boolean }) {
   const [place, setPlace] = useState<Place>(cities[0]);
   const [method, setMethod] = useState<keyof typeof methods>("Karachi");
   const [hanafi, setHanafi] = useState(true);
@@ -52,7 +52,8 @@ export function Prayer({ t, names, locale, month }: { t: Labels; names: string[]
     () => setDenied(true));
   const field = "w-full rounded border border-gold bg-bg p-2 text-ink";
   return (
-    <div className="space-y-3">
+    <div className={wide ? "mt-4 grid gap-8 md:grid-cols-2" : "space-y-3"}>
+      <div className="space-y-3">
       <label className="block">{t.city}<select className={field} value={name} onChange={(e) => remember(cities.find((c) => c[0] === e.target.value)!)}>
         {name === t.mine && <option>{t.mine}</option>}{cities.map((c) => <option key={c[0]}>{c[0]}</option>)}</select></label>
       <label className="block">{t.method}<select className={field} value={method} onChange={(e) => remember(place, e.target.value as keyof typeof methods)}>
@@ -60,13 +61,16 @@ export function Prayer({ t, names, locale, month }: { t: Labels; names: string[]
       <label className="block">{t.asr}<select className={field} value={hanafi ? "Hanafi" : "Shafi"} onChange={(e) => remember(place, method, e.target.value === "Hanafi")}><option>Hanafi</option><option>Shafi</option></select></label>
       <button type="button" onClick={locate} className="rounded border border-gold px-4 py-2">{t.locate}</button>
       <p className="text-sm">{denied ? t.denied : t.why}</p>
-      {at && <p className="text-xl">{names[next]}: <bdi>{left}</bdi> {t.until}</p>}
+      </div>
+      <div className="space-y-3">
+      {at && <p className="text-xl">{names[next]} {t.until} <bdi>{left}</bdi></p>}
       <dl>{keys.map((k, i) => <div key={k} className="flex justify-between border-b border-gold/30 py-2"><dt>{names[i]}</dt>
         <dd>{today ? time(today[k]) : "…"}</dd></div>)}</dl>
       <p>{t.qibla}: {Qibla(coords).toFixed(1)}°</p>
       {month && now && <table className="w-full text-center"><caption className="my-3 font-semibold">{({ ar: "السحور والإفطار: ٣٠ يومًا", bn: "সেহরি ও ইফতার: ৩০ দিন" } as Record<string, string>)[locale] ?? "Sehri and Iftar: 30 days"}</caption>
         <thead><tr><th scope="col"><span className="sr-only">date</span></th><th scope="col">{({ ar: "نهاية السحور", bn: "সেহরি শেষ" } as Record<string, string>)[locale] ?? "Sehri ends"}</th><th scope="col">{({ ar: "الإفطار", bn: "ইফতার" } as Record<string, string>)[locale] ?? "Iftar"}</th></tr></thead>
         <tbody>{Array.from({ length: 30 }, (_, i) => { const p = calc(i); return <tr key={i} className="border-b border-gold/30"><th scope="row" className="py-1 font-normal">{p.dhuhr.toLocaleDateString(locale, { timeZone: tz, day: "numeric", month: "short" })}</th><td>{time(p.fajr)}</td><td>{time(p.maghrib)}</td></tr>; })}</tbody></table>}
+      </div>
     </div>
   );
 }

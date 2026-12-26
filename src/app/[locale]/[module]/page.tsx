@@ -14,7 +14,7 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   return (
     <section className="wrap max-w-3xl py-16">
       <h1 className="mb-4 text-4xl font-semibold">{title}</h1>
-      {["hadith","duas","academy","seerah","names-of-allah"].includes(module) ? <Content module={module} locale={locale as Locale} /> : infoPages.some((p) => p === module) ? <Info page={module as (typeof infoPages)[number]} locale={locale as Locale} /> : <p>{module === "editorial" ? t.policy : t.soonText}</p>}
+      {["hadith","duas","academy","seerah","names-of-allah"].includes(module) ? <Content module={module} locale={locale as Locale} /> : infoPages.some((p) => p === module) ? <Info page={module as (typeof infoPages)[number]} locale={locale as Locale} /> : <p>{t.soonText}</p>}
     </section>
   );
 }

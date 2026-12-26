@@ -50,11 +50,11 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             </Link></li>); })}
         </ul>
       </section>
-      <section className="wrap grid gap-12 pb-16 md:grid-cols-2">
+      <section className="wrap grid gap-12 pb-16">
         <div><h2 className={h2}>{t.journey}</h2><Journey locale={locale} /></div>
         <div className="rounded-lg bg-emerald p-6 text-ivory">
           <h2 className="text-2xl font-semibold text-soft">{t.prayer}</h2>
-          <Prayer t={ui(locale)} names={t.timetable} locale={locale} />
+          <Prayer wide t={ui(locale)} names={t.timetable} locale={locale} />
           <Link href={`/${locale}/prayer`} className="mt-3 inline-block underline">{t.prayerLink}</Link>
         </div>
       </section>
