@@ -9,7 +9,6 @@ import { dict } from "@/i18n";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 
-export const dynamicParams = false;
 export const generateStaticParams = () => locales.map((locale) => ({ locale }));
 type Props = { params: Promise<{ locale: string }> };
 

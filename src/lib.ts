@@ -1,0 +1,8 @@
+import type { Locale } from "@/config/site";
+const k = ["find","source","prev","next","city","method","asr","locate","why","qibla","until","hijri","note","denied","mine"] as const;
+const v: Record<Locale, string[]> = {
+  en: ["Surah name or number","Arabic text: The Noble Qur’an Encyclopedia (quranenc.com), via quran-json 3.1.2.","Previous Surah","Next Surah","City","Calculation method","Asr method","Use my location","Your location stays in your browser and is used only to calculate times.","Qibla, degrees clockwise from true north","until","Today’s Hijri date","Calculated with the Umm al-Qura calendar. Local moon sighting can differ.","Location unavailable. Choose a city instead.","My location"],
+  ar: ["اسم السورة أو رقمها","النص العربي: موسوعة القرآن الكريم (quranenc.com) عبر quran-json 3.1.2.","السورة السابقة","السورة التالية","المدينة","طريقة الحساب","مذهب العصر","استخدم موقعي","يبقى موقعك في متصفحك ويُستخدم لحساب الأوقات فقط.","القبلة، بالدرجات من الشمال الحقيقي","حتى","التاريخ الهجري اليوم","محسوب بتقويم أم القرى. قد تختلف الرؤية المحلية.","الموقع غير متاح. اختر مدينة.","موقعي"],
+  bn: ["সূরার নাম বা নম্বর","আরবি পাঠ: quranenc.com, quran-json 3.1.2 থেকে।","আগের সূরা","পরের সূরা","শহর","গণনা পদ্ধতি","আসর পদ্ধতি","আমার অবস্থান ব্যবহার করুন","আপনার অবস্থান ব্রাউজারেই থাকে, শুধু সময় গণনায় লাগে।","কিবলা, প্রকৃত উত্তর থেকে ডিগ্রি","বাকি","আজকের হিজরি তারিখ","উম্মুল কুরা ক্যালেন্ডার অনুযায়ী। স্থানীয় চাঁদ দেখায় পার্থক্য হতে পারে।","অবস্থান পাওয়া যায়নি। শহর বেছে নিন।","আমার অবস্থান"],
+};
+export const ui = (l: Locale) => Object.fromEntries(k.map((key, i) => [key, v[l][i]])) as Record<(typeof k)[number], string>;

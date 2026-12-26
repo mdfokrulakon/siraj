@@ -2,13 +2,24 @@ import Link from "next/link";
 import { BookOpen, ScrollText, HandHeart, Clock, GraduationCap, Landmark, Sparkles, CalendarDays } from "lucide-react";
 import { modules, type Locale } from "@/config/site";
 import { dict } from "@/i18n";
+import { Prayer } from "@/components/PrayerTimes";
+import { ui } from "@/lib";
+import quran from "@/data/quran.json";
+import { connection } from "next/server";
+import { Journey } from "@/components/Saved";
 
 const icons = [BookOpen, ScrollText, HandHeart, Clock, GraduationCap, Landmark, Sparkles, CalendarDays];
 const h2 = "mb-6 text-2xl font-semibold text-accent md:text-3xl";
 
+const dhakaDay = () => Math.floor((Date.now() + 6 * 3600000) / 86400000);
+
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const locale = (await params).locale as Locale;
   const t = dict(locale);
+  await connection();
+  const verses = ["2:152","2:186","2:286","3:139","13:28","14:7","29:69","39:53","65:3","94:5","94:6"];
+  const ref = verses[dhakaDay() % verses.length];
+  const [vs, va] = ref.split(":").map(Number);
   return (
     <>
       <section className="wrap grid items-center gap-12 py-14 md:grid-cols-[3fr_2fr] md:py-24">
@@ -25,7 +36,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         </div>
       </section>
       <section className="bg-surface py-12"><div className="wrap max-w-3xl text-center">
-        <h2 className={h2}>{t.reflection}</h2><p>{t.pending}</p>
+        <h2 className={h2}>{t.reflection}</h2><p lang="ar" dir="rtl" className="arabic text-3xl leading-loose">{quran[vs - 1].v[va - 1]}</p>
+        <Link className="underline" href={`/${locale}/quran/${vs}#ayah-${va}`}>{quran[vs - 1].en} <bdi>{ref}</bdi></Link>
       </div></section>
       <section className="wrap py-16">
         <h2 className={h2}>{t.modules}</h2>
@@ -39,13 +51,10 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         </ul>
       </section>
       <section className="wrap grid gap-12 pb-16 md:grid-cols-2">
-        <div><h2 className={h2}>{t.journey}</h2><p>{t.journeyText}</p>
-          <ul className="mt-4 divide-y divide-heritage/20">{t.saved.map((s) => <li key={s} className="py-3">{s}</li>)}</ul></div>
+        <div><h2 className={h2}>{t.journey}</h2><Journey locale={locale} /></div>
         <div className="rounded-lg bg-emerald p-6 text-ivory">
           <h2 className="text-2xl font-semibold text-soft">{t.prayer}</h2>
-          <p>{t.location}<br />{t.next}</p>
-          <dl className="my-4">{t.timetable.map((p) => <div key={p} className="flex justify-between border-b border-gold/30 py-2"><dt>{p}</dt><dd>—</dd></div>)}</dl>
-          <p className="text-sm">{t.prayerNote}</p>
+          <Prayer t={ui(locale)} names={t.timetable} locale={locale} />
           <Link href={`/${locale}/prayer`} className="mt-3 inline-block underline">{t.prayerLink}</Link>
         </div>
       </section>

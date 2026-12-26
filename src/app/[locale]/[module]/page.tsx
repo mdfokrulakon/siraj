@@ -1,8 +1,9 @@
 import { modules, pages, type Locale } from "@/config/site";
 import { dict } from "@/i18n";
+import { Content } from "@/components/Content";
 
 export const dynamicParams = false;
-export const generateStaticParams = () => [...modules, ...pages].map((module) => ({ module }));
+export const generateStaticParams = () => [...modules, ...pages].filter((m) => !["search","quran","prayer","islamic-calendar"].includes(m)).map((module) => ({ module }));
 
 export default async function Page({ params }: { params: Promise<{ locale: string; module: string }> }) {
   const { locale, module } = await params;
@@ -10,9 +11,9 @@ export default async function Page({ params }: { params: Promise<{ locale: strin
   const titles = [...t.cards.map((c) => c[0]), t.search, t.account, ...t.pages];
   const title = titles[[...modules, ...pages].findIndex((m) => m === module)];
   return (
-    <section className="wrap py-24">
+    <section className="wrap max-w-3xl py-16">
       <h1 className="mb-4 text-4xl font-semibold">{title}</h1>
-      <p className="max-w-2xl">{module === "editorial" ? t.policy : t.soonText}</p>
+      {["hadith","duas","academy","seerah","names-of-allah"].includes(module) ? <Content module={module} locale={locale as Locale} /> : <p>{module === "editorial" ? t.policy : module === "about" ? t.intro : t.soonText}</p>}
     </section>
   );
 }

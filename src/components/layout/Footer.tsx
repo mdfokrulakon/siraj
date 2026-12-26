@@ -13,7 +13,7 @@ export function Footer({ locale }: { locale: Locale }) {
         <ul>{pages.slice(2).map((p, i) => <li key={p}><Link href={`/${locale}/${p}`}>{t.pages[i]}</Link></li>)}
           <li className="mt-4 flex gap-3">{locales.map((l) => <a key={l} href={`/${l}`} lang={l}>{l.toUpperCase()}</a>)}</li></ul>
       </div>
-      <p className="wrap mt-8 text-sm">© {new Date().getFullYear()} SIRAJ</p>
+      <p className="wrap mt-8 text-sm">© {new Date().getFullYear()} SIRAJ · <a className="underline" href="https://github.com/mdfokrulakon/siraj/issues" rel="noopener noreferrer">{{ en: "Report a mistake", ar: "الإبلاغ عن خطأ", bn: "ভুল জানান" }[locale]}</a></p>
     </footer>
   );
 }
