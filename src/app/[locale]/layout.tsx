@@ -17,7 +17,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const t = dict(locale as Locale);
   const title = `SIRAJ: ${t.tagline}`;
   return { metadataBase: new URL(siteUrl), title, description: t.intro,
-    alternates: { canonical: `/${locale}`, languages: Object.fromEntries(locales.map((l) => [l, `/${l}`])) },
     openGraph: { title, description: t.intro, locale, type: "website" } };
 }
 
